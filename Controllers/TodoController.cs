@@ -7,15 +7,15 @@ namespace TemaASO_4.Controllers
     [ApiController]
     public class TodoController : ControllerBase
     {
-        // Aceasta este lista noastra "in-memory"
+        
         private static List<TodoItem> _items = new List<TodoItem>();
         private static int _nextId = 1;
 
-        // GET: api/todo (Vezi toate sarcinile)
+        
         [HttpGet]
         public IEnumerable<TodoItem> Get() => _items;
 
-        // POST: api/todo (Adauga o sarcina)
+        
         [HttpPost]
         public IActionResult Post([FromBody] TodoItem newItem)
         {
@@ -24,7 +24,7 @@ namespace TemaASO_4.Controllers
             return Ok(newItem);
         }
 
-        // DELETE: api/todo/1 (Sterge o sarcina dupa ID)
+        
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
